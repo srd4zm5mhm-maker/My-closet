@@ -1,0 +1,16 @@
+MI CLOSET — prototipo gratuito y local
+
+Contenido:
+- index.html: aplicación web
+- manifest.webmanifest y sw.js: soporte PWA/offline cuando se sirve desde HTTPS o localhost
+
+Uso:
+1. Abre index.html en un navegador moderno para probarla.
+2. Para instalarla como app y activar el caché offline, publícala en un hosting HTTPS gratuito (por ejemplo, GitHub Pages) y ábrela en Safari.
+3. En iPhone: Safari > Compartir > Añadir a pantalla de inicio.
+
+Privacidad:
+Las fotos y datos se guardan en localStorage del navegador en ese dispositivo. No se sincronizan ni se suben a un servidor. Exporta copias de seguridad.
+
+Limitaciones de esta primera versión:
+No incluye todavía probador virtual realista con IA, sincronización entre dispositivos ni recomendaciones generativas. El selector de looks y Beauty Studio guardan ideas y preferencias, no simulan cambios fotográficos.

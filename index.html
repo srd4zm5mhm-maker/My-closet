@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f7">
+<title>MI CLOSET</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f7f7f7;--card:#fff;--ink:#292929;--muted:#858585;--line:#e5e5e5;--silver:#ededed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:26px 20px 16px;display:flex;justify-content:space-between;align-items:center}h1{font-size:27px;letter-spacing:2px;margin:0;font-weight:600}small,.muted{color:var(--muted)}
+main{max-width:760px;margin:auto;padding:0 16px 100px}.hero{background:linear-gradient(135deg,#fff,#e9e9e9);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
+h2{font-size:21px;margin:5px 0 8px}h3{font-size:16px;margin:18px 0 10px}
+button,.btn,select,input,textarea{font:inherit}button,.btn{border:0;border-radius:13px;padding:12px 15px;background:#292929;color:white;cursor:pointer}button.secondary,.btn.secondary{background:#ececec;color:#333}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);margin:5px 0 10px}
+label{font-size:13px;color:#666}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#777;padding:8px 5px;font-size:11px;min-width:58px}nav button.active{color:#111;font-weight:700}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.item img{width:100%;height:170px;object-fit:cover;background:#eee}.item div{padding:10px}.pill{display:inline-block;background:#eee;border-radius:30px;padding:6px 10px;margin:3px;font-size:12px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.empty{padding:25px;text-align:center;color:#888;background:#fff;border:1px dashed #ccc;border-radius:16px}
+.stylelist{display:flex;flex-wrap:wrap;gap:7px}.stylelist button{background:#eee;color:#444;padding:8px 11px;font-size:12px}.stylelist button.selected{background:#333;color:white}
+.note{font-size:12px;color:#777;line-height:1.5}.danger{background:#fff0f0;color:#9a3333}
+</style>
+</head>
+<body>
+<header><div><h1>MI CLOSET</h1><small>FASHION · BEAUTY · YOUR STYLE</small></div><span aria-hidden="true">✧</span></header>
+<main>
+<section id="home" class="panel active">
+ <div class="hero"><small>BIENVENIDA A TU ESPACIO</small><h2>Tu estilo, a tu manera.</h2><p class="muted">Organiza tu ropa, planea conjuntos y guarda tus ideas. Tus datos se quedan en este dispositivo.</p><button onclick="show('wardrobe')">Abrir mi armario</button></div>
+ <h3>Accesos rápidos</h3><div class="grid">
+  <div class="item"><div><b>Mi armario</b><p class="note">Añade prendas y fotografías.</p><button class="secondary" onclick="show('wardrobe')">Abrir</button></div></div>
+  <div class="item"><div><b>Crear un look</b><p class="note">Combina tus prendas por ocasión.</p><button class="secondary" onclick="show('stylist')">Crear</button></div></div>
+  <div class="item"><div><b>Beauty Studio</b><p class="note">Planifica maquillaje y cabello.</p><button class="secondary" onclick="show('beauty')">Explorar</button></div></div>
+  <div class="item"><div><b>Favoritos</b><p class="note">Tus conjuntos guardados.</p><button class="secondary" onclick="show('favorites')">Ver</button></div></div>
+ </div>
+ <h3>Estilos disponibles</h3><p class="note">Clásico · Minimalista · Sensual · Romántico · Urbano · Casual · Deportivo · Glamour · Old money · Coquette · Y2K · Boho · Streetwear · Alta costura</p>
+</section>
+<section id="wardrobe" class="panel">
+ <h2>Mi armario</h2><p class="muted">Añade fotos de tus prendas. Se guardan localmente en este navegador.</p>
+ <label>Nombre de la prenda</label><input id="itemName" placeholder="Ej. Blusa blanca">
+ <div class="row"><div><label>Categoría</label><select id="itemCat"><option>Blusas</option><option>Pantalones</option><option>Vestidos</option><option>Faldas</option><option>Chaquetas</option><option>Zapatos</option><option>Carteras</option><option>Accesorios</option></select></div><div><label>Color</label><input id="itemColor" placeholder="Blanco"></div></div>
+ <label>Fotografía</label><input id="itemPhoto" type="file" accept="image/*">
+ <button onclick="addItem()">Guardar prenda</button>
+ <h3>Tu colección</h3><div id="wardrobeList" class="grid"></div>
+</section>
+<section id="stylist" class="panel">
+ <h2>Crear mi look</h2><p class="muted">Elige una ocasión y un estilo para organizar una propuesta con tu ropa.</p>
+ <label>Ocasión</label><select id="occasion"><option>Cena elegante</option><option>Cumpleaños</option><option>Discoteca</option><option>Boda</option><option>Trabajo</option><option>Cita romántica</option><option>Vacaciones</option><option>Playa</option><option>Brunch</option><option>Gala</option><option>Graduación</option><option>Concierto</option><option>Día casual</option><option>Entrevista</option><option>Viaje</option></select>
+ <label>Estilo</label><select id="style"><option>Todos</option><option>Clásico</option><option>Minimalista</option><option>Sensual</option><option>Romántico</option><option>Urbano</option><option>Casual</option><option>Deportivo</option><option>Glamour</option><option>Old money</option><option>Coquette</option><option>Y2K</option><option>Boho</option><option>Streetwear</option><option>Alta costura</option></select>
+ <button onclick="makeLook()">Preparar propuesta</button><div id="lookResult"></div>
+ <h3>Guardar idea personalizada</h3><textarea id="lookNote" rows="3" placeholder="Describe tu conjunto, zapatos, bolso o accesorios..."></textarea><button class="secondary" onclick="saveFavorite()">Guardar en favoritos</button>
+</section>
+<section id="beauty" class="panel">
+ <h2>Beauty Studio</h2><p class="muted">Guarda ideas de belleza para combinar con tus outfits.</p>
+ <label>Peinado</label><select id="hair"><option>Cabello suelto liso</option><option>Ondas suaves</option><option>Rizos definidos</option><option>Coleta alta</option><option>Moño elegante</option><option>Trenza</option><option>Semirecogido</option></select>
+ <label>Maquillaje</label><select id="makeup"><option>Natural</option><option>Soft glam</option><option>Glamour de noche</option><option>Smokey eyes</option><option>Editorial</option><option>Labios protagonistas</option></select>
+ <label>Uñas</label><select id="nails"><option>Francesas</option><option>Nude</option><option>Rojas</option><option>Neutras</option><option>Plateadas</option><option>Creativas</option></select>
+ <button onclick="saveBeauty()">Guardar combinación de belleza</button><div id="beautySaved" class="note"></div>
+ <p class="note">Esta sección guarda tus preferencias; no aplica maquillaje ni genera una simulación fotográfica.</p>
+</section>
+<section id="favorites" class="panel"><h2>Mis favoritos</h2><div id="favoriteList"></div></section>
+<section id="settings" class="panel"><h2>Datos y privacidad</h2><p class="note">Las prendas y favoritos se guardan en el almacenamiento local de este navegador. No se suben a un servidor. Si borras los datos del navegador o cambias de dispositivo, puedes perderlos. Exporta una copia periódicamente.</p><button class="secondary" onclick="exportData()">Exportar copia de seguridad</button><p><label>Restaurar copia</label><input id="restoreFile" type="file" accept="application/json" onchange="importData()"></p><button class="danger" onclick="clearData()">Borrar todos mis datos</button></section>
+</main>
+<nav>
+<button class="active" data-tab="home" onclick="show('home')">⌂<br>Inicio</button>
+<button data-tab="wardrobe" onclick="show('wardrobe')">♧<br>Armario</button>
+<button data-tab="stylist" onclick="show('stylist')">✧<br>Looks</button>
+<button data-tab="beauty" onclick="show('beauty')">♡<br>Beauty</button>
+<button data-tab="favorites" onclick="show('favorites')">☆<br>Favoritos</button>
+<button data-tab="settings" onclick="show('settings')">⚙<br>Datos</button>
+</nav>
+<script>
+const KEY='mi_closet_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"favorites":[],"beauty":null}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+function addItem(){const name=document.getElementById('itemName').value.trim(),file=document.getElementById('itemPhoto').files[0];if(!name||!file){alert('Escribe el nombre y selecciona una fotografía.');return;}const reader=new FileReader();reader.onload=()=>{data.items.push({id:Date.now(),name,cat:itemCat.value,color:itemColor.value.trim(),photo:reader.result});persist();itemName.value='';itemColor.value='';itemPhoto.value='';};reader.readAsDataURL(file);}
+function render(){wardrobeList.innerHTML=data.items.length?data.items.map(x=>`<article class="item"><img src="${x.photo}" alt=""><div><b>${esc(x.name)}</b><p class="note">${esc(x.cat)} · ${esc(x.color||'Sin color')}</p><button class="danger" onclick="removeItem(${x.id})">Eliminar</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Todavía no has añadido prendas.</div>';favoriteList.innerHTML=data.favorites.length?data.favorites.map((x,i)=>`<div class="item" style="padding:12px;margin:8px 0"><b>${esc(x.title)}</b><p class="note">${esc(x.note)}</p><button class="danger" onclick="removeFav(${i})">Eliminar</button></div>`).join(''):'<div class="empty">Todavía no tienes favoritos guardados.</div>';beautySaved.textContent=data.beauty?'Guardado: '+data.beauty:'';}
+function removeItem(id){data.items=data.items.filter(x=>x.id!==id);persist()}function removeFav(i){data.favorites.splice(i,1);persist()}
+function makeLook(){const occ=occasion.value,sty=style.value;const groups=['Blusas','Pantalones','Vestidos','Faldas','Zapatos','Carteras','Accesorios'];let html=`<h3>Propuesta: ${esc(occ)} · ${esc(sty)}</h3>`;for(const g of groups){const found=data.items.filter(x=>x.cat===g);if(found.length)html+=`<p><b>${g}:</b> ${found.map(x=>esc(x.name)).join(', ')}</p>`;}if(!data.items.length)html+='<p class="note">Añade prendas a tu armario para que esta propuesta pueda utilizar tu colección.</p>';html+='<p class="note">Sugerencia de estilo: elige prendas adecuadas a la ocasión y completa el conjunto con zapatos, bolso y accesorios.</p>';lookResult.innerHTML=html;window.currentLook=occ+' · '+sty;}
+function saveFavorite(){const note=lookNote.value.trim();if(!note&&!window.currentLook){alert('Escribe una idea o prepara primero un look.');return;}data.favorites.push({title:window.currentLook||'Mi idea de outfit',note});persist();lookNote.value='';alert('Guardado en favoritos.');}
+function saveBeauty(){data.beauty='Peinado: '+hair.value+' · Maquillaje: '+makeup.value+' · Uñas: '+nails.value;persist();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function exportData(){const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-closet-respaldo.json';a.click();URL.revokeObjectURL(a.href);}
+function importData(){const f=restoreFile.files[0],r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);persist();alert('Copia restaurada.');}catch(e){alert('Archivo no válido.');}};r.readAsText(f);}
+function clearData(){if(confirm('¿Borrar todas las prendas y favoritos de este dispositivo?')){data={items:[],favorites:[],beauty:null};persist();}}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

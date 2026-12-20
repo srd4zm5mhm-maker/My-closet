@@ -1,0 +1,9 @@
+{
+  "name": "MI CLOSET",
+  "short_name": "MI CLOSET",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#f7f7f7",
+  "icons": []
+}
